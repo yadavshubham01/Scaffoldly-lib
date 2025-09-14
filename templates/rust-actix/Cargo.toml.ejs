@@ -1,0 +1,10 @@
+[package]
+name = "<%= project %>"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+actix-web = "4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+<% if (database === 'postgres') { %>tokio-postgres = "0.7"<% } else if (database === 'mongo') { %>mongodb = "2.8"<% } else { %>mysql = "24.0"<% } %>

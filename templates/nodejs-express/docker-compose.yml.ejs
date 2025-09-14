@@ -1,0 +1,32 @@
+version : "3.8"
+
+services: 
+  app: 
+   build:
+   ports:
+     - "3000:3000"
+   environment:
+     - NODE_ENV=developement
+   volumes:
+     - .:/app
+     - /app/node_modules
+   depends_on:
+     - db
+
+db:
+  image: <% if(database === 'postgres'){ %> postgres:15<%} else if (database === 'mongo'){%>mongo:6<%}else {%>mysql:8<%}%>
+  restart: always
+  envirioment:
+   <% if(database === 'psotgres') {%>
+   POSTGRES_USER=admin
+   POSTGRES_PASSWORD=admin
+   POSTGRES_DB=mydb
+   <%}else if (database === 'mongo') { %>
+      MONGO_INITDB_ROOT_USERNAME=admin
+      MONGO_INITDB_ROOT_PASSWORD=admin
+      <% } else { %>
+      MYSQL_ROOT_PASSWORD=admin
+      MYSQL_DATABASE=mydb
+      <% } %>
+  ports:
+      - "5432:5432"

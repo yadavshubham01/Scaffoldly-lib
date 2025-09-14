@@ -1,0 +1,2 @@
+django
+<% if (database === 'postgres') { %>psycopg2-binary<% } else if (database === 'mongo') { %>djongo<% } else { %>mysqlclient<% } %>

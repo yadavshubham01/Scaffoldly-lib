@@ -1,0 +1,3 @@
+fastapi
+uvicorn[standard]
+<% if (database === 'postgres') { %>psycopg2-binary<% } else if (database === 'mongo') { %>pymongo<% } else { %>mysqlclient<% } %>
